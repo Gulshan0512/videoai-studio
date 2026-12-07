@@ -3,353 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VideoAI Studio — Til o‘rganamiz!</title>
-
+<title>VideoAI Studio — Imagine. Create. Inspire.</title>
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#fff5e5,#fff0f5,#e8f9f5);
+ color:#51445b;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #fff1f8, #e6f7ff, #fff9d9);
-    color: #30305c;
-    text-align: center;
+header{
+ padding:22px 6%;display:flex;justify-content:space-between;
+ align-items:center;background:#fffdf8;
+ border-bottom:2px solid #ffe2d3;
 }
-
-header {
-    padding: 25px 15px;
-    background: linear-gradient(120deg, #a18cff, #ff9fcf);
-    color: white;
-    border-radius: 0 0 30px 30px;
+.logo{font-size:25px;font-weight:bold;color:#e87965}
+.logo span{color:#49b8a5}
+header p{margin:5px 0;color:#8b7c8e;font-size:13px}
+main{max-width:1050px;margin:30px auto;padding:15px}
+.hero{text-align:center;margin:35px 0}
+.hero h1{font-size:clamp(28px,5vw,43px);color:#df7967}
+.hero p{color:#85788b;font-size:17px}
+.panel{
+ background:white;border-radius:25px;padding:25px;
+ box-shadow:0 8px 30px #e7d8df;margin:20px 0;
 }
-
-header h1 {
-    margin: 0;
-    font-size: 32px;
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.tab{
+ border:2px solid #f3dce2;background:#fff8f5;
+ color:#765c70;padding:13px;border-radius:14px;
+ cursor:pointer;font-size:15px;
 }
-
-header p {
-    font-size: 17px;
+.tab.active{background:#ff806b;color:white;border-color:#ff806b}
+textarea{
+ width:100%;min-height:115px;padding:16px;
+ border:2px solid #f0dfe7;border-radius:16px;
+ font-size:16px;resize:vertical;font-family:inherit;
 }
-
-select {
-    padding: 12px;
-    border: 0;
-    border-radius: 14px;
-    font-size: 16px;
-    margin: 10px;
+textarea:focus{outline:2px solid #ffc2ae}
+button{cursor:pointer;font-family:inherit}
+.primary{
+ background:linear-gradient(100deg,#ff806b,#ee91bd);
+ color:white;border:0;border-radius:15px;
+ padding:15px 24px;font-size:16px;font-weight:bold;
 }
-
-main {
-    max-width: 1000px;
-    margin: auto;
-    padding: 20px;
+.primary:hover{filter:brightness(.96)}
+.options{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;margin:20px 0;
 }
-.welcome {
-    background: white;
-    border-radius: 25px;
-    padding: 25px;
-    margin: 20px 0;
-    box-shadow: 0 5px 18px #d8d4ed;
+label{display:block;font-weight:bold;margin-bottom:8px}
+select,input[type=file]{
+ width:100%;padding:12px;border:2px solid #f0dfe7;
+   border-radius:12px;background:#fffaf8;font-size:15px;
 }
-
-h2 {
-    color: #7759d6;
+.emoji-list{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.emoji{
+ font-size:30px;border:2px solid #f4e3e9;
+ border-radius:13px;padding:8px;background:#fff8f5;
 }
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 16px;
-    margin: 25px 0;
+.emoji:focus,.emoji:hover{border-color:#ff806b}
+#imagePreview{max-width:100%;max-height:220px;border-radius:15px;margin-top:12px}
+.preview{
+ min-height:150px;border:2px dashed #eacbd7;
+ background:#fffaf8;border-radius:18px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:20px;flex-direction:column;
 }
-
-.card {
-    background: white;
-    padding: 22px 10px;
-    border-radius: 22px;
-    cursor: pointer;
-    border: 3px solid transparent;
-    box-shadow: 0 4px 12px #ddd8ef;
-    transition: transform 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #b4a0ff;
-}
-
-.emoji {
-    font-size: 48px;
-}
-
-button {
-    background: #8065e8;
-    color: white;
-    border: none;
-    border-radius: 15px;
-    padding: 13px 22px;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 6px;
-}
-
-button:hover {
-    background: #6247ca;
-}
-
-#result {
-    background: white;
-    border-radius: 20px;
-    padding: 20px;
-    margin: 20px 0;
-    min-height: 90px;
-}
-
-footer {
-    padding: 25px;
-    background: #e8ddff;
-    margin-top: 30px;
-}
-
-@media (max-width: 500px) {
-    header h1 {
-        font-size: 25px;
-    }
-    main {
-        padding: 12px;
-    }
+#status{color:#8c6c81;margin-top:15px}
+footer{text-align:center;padding:25px;color:#897b8d}
+@media(max-width:600px){
+      header{padding:17px;flex-direction:column;gap:8px}
+ .panel{padding:17px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>🌈 VideoAI Studio 🧸</h1>
-    <p id="subtitle">O‘ynaymiz, o‘rganamiz va yangi so‘zlar bilib olamiz!</p>
-
-    <label for="language">🌍 Tilni tanla:</label>
-    <select id="language" onchange="changeLanguage()">
-        <option value="uz">O‘zbekcha</option>
-        <option value="en">English</option>
-        <option value="ru">Русский</option>
-        <option value="fr">Français</option>
-    </select>
+ <div>
+  <div class="logo">🌈 VideoAI <span>Studio</span></div>
+  <p>Imagine it. Create it. Bring it to life!</p>
+ </div>
+ <div>✨ Creative Studio</div>
 </header>
-<section id="age-selection">
-    <h2>🌈 Yoshingizni tanlang!</h2>
 
-    <div class="age-cards">
-        <button onclick="selectAge('1-3')">
-            👶<br>
-            1–3 yosh
-            <p>Birinchi so‘zlar</p>
-        </button>
-
-        <button onclick="selectAge('3-6')">
-            🧒<br>
-            3–6 yosh
-            <p>O‘ynab o‘rganish</p>
-        </button>
-
-        <button onclick="selectAge('6-10')">
-            👦<br>
-            6–10 yosh
-            <p>Yosh bilimdonlar</p>
-        </button>
-    </div>
-</section>
 <main>
-    <section class="welcome">
-        <h2 id="welcomeTitle">Salom, kichkina bilimdon! 👋</h2>
-        <p id="welcomeText">Bugun yangi so‘zlarni o‘rganamiz. O‘zingga yoqqan bo‘limni tanla!</p>
-    </section>
+<section class="hero">
+ <h1>Tasavvuringizni videoga aylantiring! ✨</h1>
+ <p>G‘oyangizni tanlang, ijodingizni boshlang!</p>
+</section>
+   <section class="panel">
+ <h2>🎬 Qanday video yaratamiz?</h2>
+ <div class="tabs">
+  <button class="tab active" onclick="setMode('text',this)">✍️ Matndan video</button>
+  <button class="tab" onclick="setMode('image',this)">🖼️ Rasmdan video</button>
+  <button class="tab" onclick="setMode('emoji',this)">😍 Emojilardan</button>
+  <button class="tab" onclick="setMode('sticker',this)">🌟 Stikerlardan</button>
+ </div>
 
-    <h2 id="chooseTitle">Nimani o‘rganamiz? 🎒</h2>
+ <div id="textArea">
+           <label for="prompt">Videoingizni tasvirlab yozing:</label>
+  <textarea id="prompt" placeholder="Masalan: Rang-barang kapalaklar gullar orasida uchmoqda..."></textarea>
+ </div>
 
-    <section class="cards">
-        <div class="card" onclick="learn('animals')">
-            <div class="emoji">🐱</div>
-            <h3 id="animalsTitle">Hayvonlar</h3>
-        </div>
+ <div id="imageArea" hidden>
+  <label for="imageFile">Rasmingizni yuklang:</label>
+  <input type="file" id="imageFile" accept="image/*">
+  <img id="imagePreview" hidden alt="Yuklangan rasm">
+ </div>
 
-        <div class="card" onclick="learn('colors')">
-            <div class="emoji">🎨</div>
-            <h3 id="colorsTitle">Ranglar</h3>
-        </div>
+ <div id="emojiArea" hidden>
+  <label>Emojilarni tanlang:</label>
+  <div class="emoji-list" id="emojis">
+   <button class="emoji" onclick="addItem('🌈')">🌈</button>
+   <button class="emoji" onclick="addItem('😍')">😍</button>
+   <button class="emoji"
+onclick="addItem('🐱')">🐱</button>
+   <button class="emoji" onclick="addItem('🚀')">🚀</button>
+   <button class="emoji" onclick="addItem('🌸')">🌸</button>
+   <button class="emoji" onclick="addItem('🦋')">🦋</button>
+   <button class="emoji" onclick="addItem('⭐')">⭐</button>
+   <button class="emoji" onclick="addItem('🎈')">🎈</button>
+  </div>
+  <p id="selectedEmoji">Tanlanganlar: </p>
+ </div>
 
-        <div class="card" onclick="learn('fruits')">
-            <div class="emoji">🍎</div>
-            <h3 id="fruitsTitle">Mevalar</h3>
-        </div>
-        <div class="card" onclick="learn('numbers')">
-            <div class="emoji">🔢</div>
-            <h3 id="numbersTitle">Raqamlar</h3>
-        </div>
-    </section>
+ <div id="stickerArea" hidden>
+  <label>Stiker tanlang:</label>
+  <div class="emoji-list">
+   <button class="emoji" onclick="addItem('💖')">💖</button>
+   <button class="emoji" onclick="addItem('🥳')">🥳</button>
+   <button class="emoji" onclick="addItem('🌻')">🌻</button>
+   <button class="emoji" onclick="addItem('🐻')">🐻</button>
+   <button class="emoji" onclick="addItem('🍓')">🍓</button>
+   <button class="emoji" onclick="addItem('🎀')">🎀</button>
+  </div>
+  <p id="selectedSticker">Tanlanganlar: </p>
+ </div>
 
-    <section id="result">
-        <h3>✨ Boshlash uchun biror bo‘limni tanla!</h3>
-    </section>
+ <div class="options">
+  <div>
+   <label for="style">Video uslubi</label>
+   <select id="style">
+    <option>Multfilm</option>
+    <option>3D animatsiya</option>
+    <option>Realistik</option>
+    <option>Anime</option>
+    <option>Fantastik</option>
+   </select>
+  </div>
+  <div>
+   <label for="format">Video formati</label>
+   <select id="format">
+    <option value="9:16">9:16 — Reels / Stories</option>
+    <option value="16:9">16:9 — YouTube</option>
+    <option value="1:1">1:1 — Instagram post</option>
+    </select>
+  </div>
+  <div>
+   <label for="duration">Davomiyligi</label>
+   <select id="duration">
+    <option>5 soniya</option>
+    <option>10 soniya</option>
+    <option>15 soniya</option>
+    <option>30 soniya</option>
+   </select>
+  </div>
+ </div>
 
-    <button onclick="nextWord()" id="nextButton">Keyingi so‘z ➡️</button>
+ <button class="primary" onclick="prepareVideo()">✨ Video yaratishga tayyorlash</button>
+ <p id="status">Ijodingizni boshlash uchun yuqoridan usul tanlang.</p>
+</section>
+
+    <section class="panel">
+ <h2>🎞️ Sizning ijodingiz</h2>
+ <div class="preview" id="preview">
+  <div style="font-size:45px">🎬</div>
+  <p>Video loyihangiz shu yerda ko‘rinadi</p>
+ </div>
+</section>
 </main>
 
-<footer>
-    <p>💜 VideoAI Studio — har kuni yangi bilim!</p>
-</footer>
+<footer>🌈 VideoAI Studio — Your imagination has no limits!</footer>
 
 <script>
-let currentLanguage = "uz";
-let currentCategory = "animals";
-let wordIndex = 0;
+let mode="text";
+let selected=[];
 
-const words = {
-    animals: [
-        {uz:"Mushuk",en:"Cat",ru:"Кошка",fr:"Chat",image:"https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/72x72/1f408.png"},
-        {uz:"It",en:"Dog",ru:"Собака",fr:"Chien",emoji:"🐶"},
-        {uz:"Quyon",en:"Rabbit",ru:"Кролик",fr:"Lapin",emoji:"🐰"},
-        {uz:"Sigir",en:"Cow",ru:"Корова",fr:"Vache",emoji:"🐮"}
-    ],
-    colors: [
-        {uz:"Qizil",en:"Red",ru:"Красный",fr:"Rouge",emoji:"🔴"},
-        {uz:"Ko‘k",en:"Blue",ru:"Синий",fr:"Bleu",emoji:"🔵"},
-        {uz:"Yashil",en:"Green",ru:"Зелёный",fr:"Vert",emoji:"🟢"},
-        {uz:"Sariq",en:"Yellow",ru:"Жёлтый",fr:"Jaune",emoji:"🟡"}
-    ],
-    fruits: [
-        {uz:"Olma",en:"Apple",ru:"Яблоко",fr:"Pomme",emoji:"🍎"},
-        {uz:"Banan",en:"Banana",ru:"Банан",fr:"Banane",emoji:"🍌"},
-        {uz:"Uzum",en:"Grapes",ru:"Виноград",fr:"Raisin",emoji:"🍇"}
-    ],
-    numbers: [
-        {uz:"Bir",en:"One",ru:"Один",fr:"Un",emoji:"1️⃣"},
-        {uz:"Ikki",en:"Two",ru:"Два",fr:"Deux",emoji:"2️⃣"},
-        {uz:"Uch",en:"Three",ru:"Три",fr:"Trois",emoji:"3️⃣"}
-    ]
-};
+function setMode(value,button){
+ mode=value;
+ selected=[];
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ ["text","image","emoji","sticker"].forEach(id=>{
+  document.getElementById(id+"Area").hidden=id!==value;
+ });
+    <section class="panel">
+ <h2>🎞️ Sizning ijodingiz</h2>
+ <div class="preview" id="preview">
+  <div style="font-size:45px">🎬</div>
+  <p>Video loyihangiz shu yerda ko‘rinadi</p>
+ </div>
+</section>
+</main>
 
-const categoryNames = {
-    uz:{animals:"Hayvonlar",colors:"Ranglar",fruits:"Mevalar",numbers:"Raqamlar"},
-    en:{animals:"Animals",colors:"Colors",fruits:"Fruits",numbers:"Numbers"},
-    ru:{animals:"Животные",colors:"Цвета",fruits:"Фрукты",numbers:"Числа"},
-    fr:
-    {animals:"Animaux",colors:"Couleurs",fruits:"Fruits",numbers:"Nombres"}
-};
+<footer>🌈 VideoAI Studio — Your imagination has no limits!</footer>
 
-function learn(category) {
-    currentCategory = category;
-    wordIndex = 0;
-    showWord();
-}
+<script>
+let mode="text";
+let selected=[];
 
-function showWord() {
-    const list = words[currentCategory];
-    const word = list[wordIndex % list.length];
+function setMode(value,button){
+ mode=value;
+ selected=[];
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ ["text","image","emoji","sticker"].forEach(id=>{
+  document.getElementById(id+"Area").hidden=id!==value;
+ });
+    if(mode==="image"&&!document.getElementById("imageFile").files.length){
+  alert("Avval rasm yuklang!");
+  return;
+ }
+ if((mode==="emoji"||mode==="sticker")&&!selected.length){
+  alert("Avval emoji yoki stiker tanlang!");
+  return;
+ }
 
-    document.getElementById("result").innerHTML = `
-        <div class="emoji">
-    <img src="${word.image || ''}" alt="${word[currentLanguage]}" style="width:180px; height:180px; object-fit:contain;">
-</div>
-        <h2>${word[currentLanguage]}</h2>
-        <p>${categoryNames[currentLanguage][currentCategory]}</p>
-        <button onclick="speakWord('${word[currentLanguage].replace(/'/g, "\\'")}')">
-            🔊 ${currentLanguage === "uz" ? "Eshitish" : currentLanguage === "en" ? "Listen" : currentLanguage === "ru" ? "Слушать" : "Écouter"}
-        </button>`
-    ;
-}
-
-function nextWord() {
-    wordIndex++;
-    showWord();
-}
-
-function speakWord(word) {
-    if (!("speechSynthesis" in window)) {
-        alert("Bu brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi.");
-        return;
-    }
-
-    const utterance = new SpeechSynthesisUtterance(word);
-    const voices = {uz:"uz-UZ",en:"en-US",ru:"ru-RU",fr:"fr-FR"};
-    utterance.lang = voices[currentLanguage];
-    speechSynthesis.cancel();
-    speechSynthesis.speak(utterance);
-}
-
-function changeLanguage() {
-    currentLanguage = document.getElementById("language").value;
-
-    const translations = {
-        uz:{
-            subtitle:"O‘ynaymiz, o‘rganamiz va yangi so‘zlar bilib olamiz!",
-            welcome:"Salom, kichkina bilimdon! 👋",
-            intro:"Bugun yangi so‘zlarni o‘rganamiz. O‘zingga yoqqan bo‘limni tanla!",
-            choose:"Nimani o‘rganamiz? 🎒",
-            next:"Keyingi so‘z ➡️"
-        },
-        en:{
-            subtitle:"Let's play, learn and discover new words!",
-            welcome:"Hello, little learner! 👋",
-            intro:"Let's learn new words today. Choose a category!",
-            choose:"What shall we learn? 🎒",
-            next:"Next word ➡️"
-        },
-        ru:{
-            subtitle:"Играем, учимся и узнаём новые слова!",
-            welcome:"Привет, маленький умник! 👋",
-            intro:"Сегодня учим новые слова. Выбери раздел!",
-            choose:"Что будем учить? 🎒",
-            next:"Следующее слово ➡️"
-        },fr:{
-            subtitle:"Jouons, apprenons et découvrons de nouveaux mots !",
-            welcome:"Bonjour, petit apprenant ! 👋",
-            intro:"Apprenons de nouveaux mots. Choisis une catégorie !",
-            choose:"Qu’allons-nous apprendre ? 🎒",
-            next:"Mot suivant ➡️"
-        }
-    };
-
-    const t = translations[currentLanguage];
-    document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("welcomeTitle").textContent = t.welcome;
-    document.getElementById("welcomeText").textContent = t.intro;
-    document.getElementById("chooseTitle").textContent = t.choose;
-    document.getElementById("nextButton").textContent = t.next;
-
-    for (const category in categoryNames[currentLanguage]) {
-        const id = category + "Title";
-        document.getElementById(id).textContent = categoryNames[currentLanguage][category];
-    }
-
-    showWord();
-}
-function selectAge(age) {
-    const section = document.getElementById("age-selection")};
-
-    function selectAge(age) {
-    const section = document.getElementById("age-selection")};
-
-    section.innerHTML  = `
-        <h2>🌍 Qaysi tilni o'rganamiz?</h2>
-
-        <button onclick="chooseLanguage('en')">🇬🇧 Ingliz tili</button>
-        <button onclick="chooseLanguage('ru')">🇷🇺 Rus tili</button>
-        <button onclick="chooseLanguage('fr')">🇫🇷 Fransuz tili</button>
-
-        <p>Tanlangan yosh: ${age.replace("-", "-")} yosh</p>
-
-        <button onclick="location.reload()">⬅️ Orqaga</button>
-    ;
-}
-
-function chooseLanguage(language) {
-    alert("Ajoyib! Endi " + language + " tilini o'rganamiz! 🌟");
+ const style=document.getElementById("style").value;
+ const format=document.getElementById("format").value;
+ const duration=document.getElementById("duration").value;
+ document.getElementById("preview").innerHTML=
+  "<div style='font-size:42px'>✨🎬</div>"+
+  "<h3>Loyiha tayyorlandi!</h3>"+
+  "<p>Uslub: "+style+"</p>"+
+  "<p>Format: "+format+" | Davomiyligi: "+duration+"</p>"+
+  "<p>"+(mode==="text"?prompt:selected.join(" "))+"</p>";
+    document.getElementById("status").textContent=
+ "Loyiha tayyor. Haqiqiy video yaratish uchun AI xizmatini ulashimiz kerak.";
 }
 </script>
-
 </body>
 </html>
