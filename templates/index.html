@@ -187,60 +187,89 @@ onclick="addItem('🐱')">🐱</button>
 <footer>🌈 VideoAI Studio — Your imagination has no limits!</footer>
 
 <script>
-let mode="text";
-let selected=[];
+let mode = "text";
+let selected = [];
 
-function setMode(value,button){
- mode=value;
- selected=[];
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- ["text","image","emoji","sticker"].forEach(id=>{
-  document.getElementById(id+"Area").hidden=id!==value;
- });
-    <section class="panel">
- <h2>🎞️ Sizning ijodingiz</h2>
- <div class="preview" id="preview">
-  <div style="font-size:45px">🎬</div>
-  <p>Video loyihangiz shu yerda ko‘rinadi</p>
- </div>
-</section>
-</main>
+function setMode(value, button) {
+  mode = value;
+  selected = [];
 
-<footer>🌈 VideoAI Studio — Your imagination has no limits!</footer>
+  document.querySelectorAll(".tab").forEach(b => {
+    b.classList.remove("active");
+  });
 
-<script>
-let mode="text";
-let selected=[];
+  button.classList.add("active");
 
-function setMode(value,button){
- mode=value;
- selected=[];
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- ["text","image","emoji","sticker"].forEach(id=>{
-  document.getElementById(id+"Area").hidden=id!==value;
- });
-    if(mode==="image"&&!document.getElementById("imageFile").files.length){
-  alert("Avval rasm yuklang!");
-  return;
- }
- if((mode==="emoji"||mode==="sticker")&&!selected.length){
-  alert("Avval emoji yoki stiker tanlang!");
-  return;
- }
+  ["text", "image", "emoji", "sticker"].forEach(id => {
+    document.getElementById(id + "Area").hidden = id !== value;
+  });
 
- const style=document.getElementById("style").value;
- const format=document.getElementById("format").value;
- const duration=document.getElementById("duration").value;
- document.getElementById("preview").innerHTML=
-  "<div style='font-size:42px'>✨🎬</div>"+
-  "<h3>Loyiha tayyorlandi!</h3>"+
-  "<p>Uslub: "+style+"</p>"+
-  "<p>Format: "+format+" | Davomiyligi: "+duration+"</p>"+
-  "<p>"+(mode==="text"?prompt:selected.join(" "))+"</p>";
-    document.getElementById("status").textContent=
- "Loyiha tayyor. Haqiqiy video yaratish uchun AI xizmatini ulashimiz kerak.";
+  document.getElementById("selectedEmoji").textContent = "Tanlanganlar: ";
+  document.getElementById("selectedSticker").textContent = "Tanlanganlar: ";
+}
+
+function addItem(item) {
+  selected.push(item);
+
+  const output = mode === "emoji"
+    ? "selectedEmoji"
+    : "selectedSticker";
+
+  document.getElementById(output).textContent =
+    "Tanlanganlar: " + selected.join(" ");
+}
+
+document.getElementById("imageFile").addEventListener("change", function() {
+  const file = this.files[0];
+  const preview = document.getElementById("imagePreview");
+
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+  } else {
+    preview.hidden = true;
+  }
+});
+
+function prepareVideo() {
+  const promptText = document.getElementById("prompt").value.trim();
+
+  if (mode === "text" && !promptText) {
+    alert("Avval videoingizni tasvirlab yozing!");
+    return;
+  }
+
+  if (mode === "image" &&
+      !document.getElementById("imageFile").files.length) {
+    alert("Avval rasm yuklang!");
+    return;
+  }
+
+  if ((mode === "emoji" || mode === "sticker") &&
+      !selected.length) {
+    alert("Avval emoji yoki stiker tanlang!");
+    return;
+  }
+
+  const style = document.getElementById("style").value;
+  const format = document.getElementById("format").value;
+  const duration = document.getElementById("duration").value;
+
+  const description = mode === "text"
+    ? promptText
+    : mode === "image"
+      ? document.getElementById("imageFile").files[0].name
+      : selected.join(" ");
+
+  document.getElementById("preview").innerHTML =
+    "<div style='font-size:42px'>✨🎬</div>" +
+    "<h3>Loyiha tayyorlandi!</h3>" +
+    "<p>Uslub: " + style + "</p>" +
+    "<p>Format: " + format + " | Davomiyligi: " + duration + "</p>" +
+    "<p>" + description + "</p>";
+
+  document.getElementById("status").textContent =
+    "Loyiha tayyor. Haqiqiy video yaratish uchun AI xizmatini ulashimiz kerak.";
 }
 </script>
 </body>
