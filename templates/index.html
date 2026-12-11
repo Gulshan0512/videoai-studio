@@ -231,45 +231,55 @@ document.getElementById("imageFile").addEventListener("change", function() {
   }
 });
 
-function prepareVideo() {
-  const promptText = document.getElementById("prompt").value.trim();
+async function prepareVideo() {
+    const promptText = document.getElementById("prompt").value.trim();
+    const status = document.getElementById("status");
+    const preview = document.getElementById("preview");
 
-  if (mode === "text" && !promptText) {
-    alert("Avval videoingizni tasvirlab yozing!");
-    return;
-  }
+    if (mode !== "text") {
+        status.textContent = "Hozircha faqat matndan video yaratish ishlaydi.";
+        return;
+    }
 
-  if (mode === "image" &&
-      !document.getElementById("imageFile").files.length) {
-    alert("Avval rasm yuklang!");
-    return;
-  }
+    if (!promptText) {
+        alert("Avval video tavsifini yozing!");
+        return;
+    }
 
-  if ((mode === "emoji" || mode === "sticker") &&
-      !selected.length) {
-    alert("Avval emoji yoki stiker tanlang!");
-    return;
-  }
+    status.textContent = "Video yaratilmoqda. Biroz kuting...";
+    preview.innerHTML = "⏳ Video tayyorlanmoqda...";
 
-  const style = document.getElementById("style").value;
-  const format = document.getElementById("format").value;
-  const duration = document.getElementById("duration").value;
+    try {
+        const response = await fetch("/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                prompt: promptText
+            })
+        });
 
-  const description = mode === "text"
-    ? promptText
-    : mode === "image"
-      ? document.getElementById("imageFile").files[0].name
-      : selected.join(" ");
+        const data = await response.json();
 
-  document.getElementById("preview").innerHTML =
-    "<div style='font-size:42px'>✨🎬</div>" +
-    "<h3>Loyiha tayyorlandi!</h3>" +
-    "<p>Uslub: " + style + "</p>" +
-    "<p>Format: " + format + " | Davomiyligi: " + duration + "</p>" +
-    "<p>" + description + "</p>";
+        if (!response.ok) {
+            throw new Error(data.error || "Video yaratishda xatolik.");
+        }
 
-  document.getElementById("status").textContent =
-    "Loyiha tayyor. Haqiqiy video yaratish uchun AI xizmatini ulashimiz kerak.";
+        if (!data.video_url) {
+            throw new Error("Video manzili topilmadi.");
+        }
+
+        preview.innerHTML = `
+            <video controls playsinline style="width:100%;max-width:600px;border-radius:12px">
+                <source src="${data.video_url}" type="video/mp4">
+            </video>`;
+
+        status.textContent = "🎉 Videongiz tayyor!";
+    } catch (error) {
+        preview.textContent = "";
+        status.textContent = "Xatolik: " + error.message;
+    }
 }
 </script>
 </body>
